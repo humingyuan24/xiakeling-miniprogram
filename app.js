@@ -13,10 +13,18 @@
       {id:"F-008",type:"food_review",channel:"干饭测评",title:"南门小吃街 · 烤冷面",body:"酱汁偏甜，排队约 10 分钟。这个价位有竞争力，但口味不稳定。",author:"深夜去图书馆",uid:"BJU-4D8C",verified:true,likes:24,comments:8,seal:"一般",time:"今天"}
     ],
     stalls:[
-      {id:"07",name:"一食堂一楼 3 号窗口",dish:"鸡排饭",price:"12",avg:"4.6",taste:"4.7",portion:"4.8",value:"4.5",queue:"4.2",wait:"5",checks:"87",type:"好吃榜"},
-      {id:"12",name:"南门小吃街 · 烤冷面",dish:"烤冷面",price:"8",avg:"3.6",taste:"3.5",portion:"3.8",value:"3.9",queue:"3.2",wait:"10",checks:"42",type:"性价比"},
-      {id:"18",name:"二食堂三楼 · 麻辣香锅",dish:"麻辣香锅",price:"15",avg:"4.3",taste:"4.5",portion:"4.4",value:"4.1",queue:"4.0",wait:"8",checks:"63",type:"新店"}
+      {id:"07",name:"一食堂一楼 3 号窗口",dish:"鸡排饭",price:"12",avg:"4.6",taste:"4.7",portion:"4.8",value:"4.5",queue:"4.2",wait:"5",checks:"87",reviewCount:87,type:"好吃榜"},
+      {id:"12",name:"南门小吃街 · 烤冷面",dish:"烤冷面",price:"8",avg:"3.6",taste:"3.5",portion:"3.8",value:"3.9",queue:"3.2",wait:"10",checks:"42",reviewCount:42,type:"性价比"},
+      {id:"18",name:"二食堂三楼 · 麻辣香锅",dish:"麻辣香锅",price:"15",avg:"4.3",taste:"4.5",portion:"4.4",value:"4.1",queue:"4.0",wait:"8",checks:"63",reviewCount:63,type:"新店"},
+      {id:"99",name:"北门快餐窗口",dish:"招牌炒面",price:"18",avg:"2.8",taste:"2.7",portion:"3.0",value:"2.6",queue:"2.9",wait:"15",checks:"8",reviewCount:8,type:"避雷榜"}
     ],
+    reviews:[
+      {id:"R-007-1",stallId:"07",author:"南门烤冷面",verdict:"荐",scores:{taste:5,portion:5,value:4,queue:4},content:"鸡排现炸，份量足。高峰期稍微要排一会儿。",time:"今天"},
+      {id:"R-012-1",stallId:"12",author:"深夜去图书馆",verdict:"一般",scores:{taste:3,portion:4,value:4,queue:3},content:"酱汁偏甜，排队约十分钟；价格还算合适。",time:"今天"},
+      {id:"R-018-1",stallId:"18",author:"小北",verdict:"荐",scores:{taste:5,portion:4,value:4,queue:4},content:"可以按自己口味选辣度，建议错峰去。",time:"昨天"},
+      {id:"R-099-1",stallId:"99",author:"校园观察员",verdict:"雷",scores:{taste:2,portion:3,value:2,queue:3},content:"这是虚构演示评价，不对应真实商家。",time:"昨天"}
+    ],
+    checkins:{"07":87,"12":42,"18":63,"99":8},
     conversations:[
       {id:"conv-xiao-north",name:"小北",uid:"BJU-3F2A",verified:true,summary:"台灯还在吗？",time:"14:22",unread:2},
       {id:"conv-service",name:"客服-小铃",uid:"客服",verified:false,staff:true,summary:"工单已有处理进度",time:"昨天",unread:1}
@@ -31,7 +39,19 @@
     me:{logged:true,verified:true,nickname:"小北",uid:"BJU-3F2A",allowStranger:true,notify:false}
   };
   let state=load();
-  function load(){try{const saved=JSON.parse(localStorage.getItem(STORAGE));if(saved&&Array.isArray(saved.posts))return saved;}catch(e){}return structuredClone(seed);}
+  function load(){
+    let saved;
+    try{saved=JSON.parse(localStorage.getItem(STORAGE));}catch(e){}
+    if(!saved||!Array.isArray(saved.posts))return structuredClone(seed);
+    const migrated=Object.assign(structuredClone(seed),saved);
+    migrated.stalls=seed.stalls.map(base=>{
+      const current=(saved.stalls||[]).find(stall=>stall.id===base.id);
+      return Object.assign({},base,current||{},{reviewCount:Number(current?.reviewCount??current?.checks??base.reviewCount)});
+    });
+    migrated.reviews=Array.isArray(saved.reviews)?saved.reviews:structuredClone(seed.reviews);
+    migrated.checkins=Object.assign({},Object.fromEntries(migrated.stalls.map(stall=>[stall.id,Number(stall.checks)||0])),saved.checkins||{});
+    return migrated;
+  }
   function save(){localStorage.setItem(STORAGE,JSON.stringify(state));}
   function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
   function go(path){location.hash="#/"+path;}
@@ -51,6 +71,7 @@
     return `${header("北江学院 · 12月28日 周一","下课铃","学校不大，事不少。",'<button class="icon-button" data-route="messages" aria-label="消息">铃</button>')}
       <div class="ticker"><b>今日</b> 128 条新帖 · 23 人正在干饭 · 5 个新工单</div>
       <div class="campus-entry">${[["lost","失物招领","寻/招"],["market","二手","校内闲置"],["event","活动","报名信息"],["club","组局","拼饭/拼车"]].map(([cat,title,sub])=>`<button data-campus="${cat}"><strong>${title}</strong><small>${sub}</small></button>`).join("")}</div>
+      <button class="compare-entry" data-route="compare"><b>传统校园墙 vs 下课铃</b><span>看看匿名投稿、食堂测评、失物招领等功能如何衔接 →</span></button>
       <section class="top-post"><div class="section-rule"><span>今日置顶</span><b class="stamp">置顶</b></div><h2>${esc(p.title)}</h2><div class="heat"><span></span><b>2.3k</b><em>瓜 #${p.id}</em></div></section>
       <section><div class="section-rule"><span>全校热榜 TOP 10</span></div><ol class="hot-list">${state.posts.filter(x=>x.hot).map((x,i)=>`<li data-open-post="${esc(x.id)}"><b>${String(i+1).padStart(2,"0")}</b><span>${esc(x.title)}</span>${i<2?'<em class="seal mini hot-seal">热</em>':''}</li>`).join("")}</ol></section>
       <section><div class="section-rule"><span>最新双列流</span><button class="text-button" data-route="gossip">去瓜田 →</button></div><div class="post-grid">${state.posts.slice(1).map(postCard).join("")}</div></section>
@@ -70,12 +91,15 @@
     const canteen=new URLSearchParams(location.hash.split("?")[1]||"").get("canteen")||"全部";
     const ranks=["好吃榜","性价比","新店","避雷榜"],canteens=["全部","一食堂","二食堂","三食堂","南门","北门"];
     let rows=state.stalls;
-    if(canteen==="南门")rows=rows.filter(s=>s.name.includes("南门"));else if(canteen==="二食堂")rows=rows.filter(s=>s.name.includes("二食堂"));
-    if(rank==="避雷榜")rows=[{id:"99",name:"北门快餐窗口","dish":"招牌炒面",price:"18",avg:"2.8",taste:"2.7",portion:"3.0",value:"2.6",queue:"2.9",wait:"15",checks:"8",type:"避雷榜"}];
+    if(canteen!=="全部")rows=rows.filter(s=>s.name.includes(canteen));
+    if(rank==="避雷榜")rows=rows.filter(s=>Number(s.avg)<3.5);
+    else if(rank==="好吃榜")rows=rows.filter(s=>Number(s.avg)>=3.5).sort((a,b)=>Number(b.avg)-Number(a.avg));
+    else if(rank==="性价比")rows=rows.slice().sort((a,b)=>Number(b.avg)/Number(b.price)-Number(a.avg)/Number(a.price));
+    else if(rank==="新店")rows=rows.slice().sort((a,b)=>(b.type==="新店")-(a.type==="新店"));
     return `${header("CAMPUS BITES","干饭","档口榜单、打卡和测评。",'<button class="ink-button" data-draw>随机吃什么</button>')}
       <div class="tabs-line">${ranks.map(r=>`<button class="${r===rank?"active":""}" data-rank="${esc(r)}">${esc(r)}</button>`).join("")}</div>
       <div class="chip-scroll">${canteens.map(c=>`<button class="filter-chip ${c===canteen?"active":""}" data-canteen="${esc(c)}">${esc(c)}</button>`).join("")}</div>
-      <div class="stall-list">${rows.map(s=>`<article class="stall-card" data-stall="${s.id}"><div class="stall-cover">饭</div><div class="stall-info"><small>档口 #${s.id}</small><h3>${esc(s.name)}</h3><p>${esc(s.dish)} · ¥${s.price}</p><div class="stall-metrics"><b>综合 ${s.avg}</b><span>排队 ${s.wait}′</span><span>打卡 ${s.checks}</span></div></div><button class="red-button" data-checkin="${s.id}">打卡</button></article>`).join("")}</div>`;
+      <div class="stall-list">${rows.map(s=>`<article class="stall-card" data-stall="${s.id}"><div class="stall-cover">饭</div><div class="stall-info"><small>档口 #${s.id}</small><h3>${esc(s.name)}</h3><p>${esc(s.dish)} · ¥${s.price}</p><div class="stall-metrics"><b>综合 ${s.avg}</b><span>排队 ${s.wait}′</span><span>打卡 ${state.checkins[s.id]??s.checks}</span></div></div><button class="red-button" data-checkin="${s.id}">打卡</button></article>`).join("")||'<div class="empty-state">这个范围暂时没有演示档口。</div>'}</div>`;
   }
   function renderMessages(){
     const unread=state.conversations.reduce((n,c)=>n+(c.unread||0),0);
@@ -90,7 +114,7 @@
     return `${header("MY ACCOUNT","我的","北江学院 · 校园通 Lv.3",'<button class="icon-button" data-route="settings">⚙</button>')}
       ${me.logged?`<section class="profile-card"><div class="avatar-square large">${esc(me.nickname.slice(0,1))}</div><div><div class="profile-name">${esc(me.nickname)} ${me.verified?'<span class="seal mini">在册</span>':''}</div><small>BJU-3F2A</small><div class="level-line"><span></span><b>Lv.3</b></div></div></section>`:`<section class="profile-card login-card"><h2>点这里登录，发第一条瓜</h2><button class="red-button" data-route="login">微信一键登录</button></section>`}
       <div class="data-row"><b>发过 12</b><b>被赞 340</b><b>好友 23</b><b>工单 ${state.tickets.length}</b></div>
-      <div class="menu-list"><button data-route="gossip">我的投稿 <span>12　→</span></button><button>我的收藏 <span>8　→</span></button><button>我的评论 <span>36　→</span></button><button>我的测评 <span>7　→</span></button><button data-route="support">我的工单 <span>${state.tickets.length}　→</span></button><button data-route="friends">好友 <span>23　→</span></button><button data-route="verify">${me.verified?"在校生认证": "去认证"} <span>${me.verified?"已在册":"待认证"}　→</span></button><button data-route="assistant">下课铃助手 <span>演示　→</span></button><button data-route="roadmap">上线优先级 <span>30天　→</span></button><button data-route="support">帮助与客服 <span>→</span></button><button data-route="settings">设置 <span>→</span></button></div>`;
+      <div class="menu-list"><button data-route="gossip">我的投稿 <span>12　→</span></button><button>我的收藏 <span>8　→</span></button><button>我的评论 <span>36　→</span></button><button data-route="food">我的测评 <span>${state.reviews.length} 条演示　→</span></button><button data-route="compare">校园墙功能对照 <span>产品说明　→</span></button><button data-route="support">我的工单 <span>${state.tickets.length}　→</span></button><button data-route="friends">好友 <span>23　→</span></button><button data-route="verify">${me.verified?"在校生认证": "去认证"} <span>${me.verified?"已在册":"待认证"}　→</span></button><button data-route="assistant">下课铃助手 <span>演示　→</span></button><button data-route="roadmap">上线优先级 <span>30天　→</span></button><button data-route="support">帮助与客服 <span>→</span></button><button data-route="settings">设置 <span>→</span></button></div>`;
   }
   function renderDetail(id){
     const p=state.posts.find(x=>x.id===id)||state.posts[0];
@@ -113,8 +137,36 @@
   }
   function renderStall(id){
     const s=state.stalls.find(x=>x.id===id)||state.stalls[0];
+    const filter=new URLSearchParams(location.hash.split("?")[1]||"").get("review")||"全部";
+    const reviews=state.reviews.filter(review=>review.stallId===s.id&&(filter==="全部"||review.verdict===filter));
+    const filters=["全部","荐","一般","雷"];
     return `${header("档口 #"+s.id,"档口详情","档口 "+s.name, '<button class="text-button" data-route="food">← 返回干饭</button>')}
-      <article class="stall-detail"><div class="stall-cover big">饭</div><h2>${esc(s.name)}</h2><p>${esc(s.dish)} · ¥${s.price} · 排队 ${s.wait}′</p><div class="score-grid"><div><b>${s.taste}</b><span>口味</span></div><div><b>${s.portion}</b><span>分量</span></div><div><b>${s.value}</b><span>性价比</span></div><div><b>${s.queue}</b><span>排队</span></div></div><p class="overall">综合 ${s.avg} · 基于 ${s.checks} 条演示测评</p><div class="trade-actions"><button class="red-button" data-checkin="${s.id}">打卡</button><button class="ink-button" data-checkin="${s.id}">写测评</button><button class="ink-button">收藏</button></div><div class="notice">评分算法：口味 50% + 分量 20% + 性价比 20% + 排队 10%。演示测评不代表真实餐饮结论。</div></article>`;
+      <article class="stall-detail"><div class="stall-cover big">饭</div><h2>${esc(s.name)}</h2><p>${esc(s.dish)} · ¥${s.price} · 排队 ${s.wait}′</p><div class="score-grid"><div><b>${s.taste}</b><span>口味</span></div><div><b>${s.portion}</b><span>分量</span></div><div><b>${s.value}</b><span>性价比</span></div><div><b>${s.queue}</b><span>排队</span></div></div><p class="overall">综合 ${s.avg} · 基于 ${s.reviewCount} 条演示测评</p><div class="trade-actions"><button class="red-button" data-checkin="${s.id}">打卡</button><button class="ink-button" data-review="${s.id}">写测评</button><button class="ink-button" data-favorite="stall-${s.id}">收藏</button></div><div class="notice">评分算法：口味 50% + 分量 20% + 性价比 20% + 排队 10%。评价仅保存在本机，不对应真实商家或真实顾客，请理性参考。</div></article>
+      <section class="stall-reviews"><div class="section-rule"><span>同学测评 <b>${s.reviewCount}</b></span><button class="text-button" data-review="${s.id}">＋ 写一条</button></div><div class="chip-scroll">${filters.map(value=>`<button class="filter-chip ${filter===value?"active":""}" data-review-filter="${esc(value)}">${value==="全部"?"全部":value+"评"}</button>`).join("")}</div><div class="review-list">${reviews.map(review=>`<article class="food-review"><header><b>${esc(review.verdict)}评</b><span>${esc(review.author)}</span><time>${esc(review.time)}</time></header><p>${esc(review.content)}</p><small>口味 ${review.scores.taste} · 分量 ${review.scores.portion} · 性价比 ${review.scores.value} · 排队 ${review.scores.queue}</small></article>`).join("")||'<div class="empty-state">还没有这类演示测评，欢迎写下第一条。</div>'}</div></section>`;
+  }
+  function renderCompare(){
+    const rows=[
+      ["匿名投稿","通常由墙主代收、筛选和转发","支持自助投稿与演示审核队列；本 demo 不连接真实审核服务"],
+      ["二手信息","信息流里容易被新内容淹没","提供二手分类、详情与演示私信；不提供交易担保"],
+      ["食堂评价","评价散落在零星讨论里","档口评分、分项测评、评价筛选与榜单；数据全部虚构"],
+      ["找搭子","发帖后等待评论或私聊","提供组局分类入口；兴趣匹配和真实联系仍未接入"],
+      ["失物招领","旧消息不易检索","独立分类列表与详情；真实位置和联系方式不应发布"],
+      ["商家推广","单条转发曝光","可规划持续展示；效果统计尚未实现，也没有真实商家数据"]
+    ];
+    return `${header("PRODUCT NOTE","传统校园墙 vs 下课铃","这是产品方向对照，不是对任何校园墙服务的评价。")}
+      <div class="compare-intro"><b>希望从“发出一条消息”走向“找到并处理校园需求”。</b><p>下表描述的是演示版已有的交互与后续设想，不代表真实用户规模、服务效果或已接入的运营能力。</p></div>
+      <div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>场景</th><th>传统校园墙常见方式</th><th>下课铃演示版 / 规划</th></tr></thead><tbody>${rows.map(row=>`<tr><th>${row[0]}</th><td>${row[1]}</td><td>${row[2]}</td></tr>`).join("")}</tbody></table></div>
+      <div class="compare-highlight"><div><span>高频入口</span><h2>今天吃什么？</h2><p>档口评分与可筛选的同学测评，是让学生回来查看的一个候选理由。当前仅为虚构 mock 数据，真实口碑需经实际运营验证。</p><button class="red-button" data-route="food">去看干饭榜 →</button></div><div class="compare-stamp">饭<br>测评</div></div>
+      <div class="notice">隐私提醒：不要在公开帖子或评价中提交真实姓名、学号、手机号、精确住址等个人信息。演示投稿、评分、审核与私信均未发送到服务器。</div>`;
+  }
+  function openReviewComposer(stallId){
+    const s=state.stalls.find(stall=>stall.id===stallId);if(!s)return;
+    const rating=(name,label)=>`<label class="rating-field"><span>${label}</span><select name="${name}" required><option value="5">5 分 · 很满意</option><option value="4">4 分 · 满意</option><option value="3">3 分 · 一般</option><option value="2">2 分 · 不太满意</option><option value="1">1 分 · 不满意</option></select></label>`;
+    const modal=document.createElement("div");modal.className="modal-backdrop review-backdrop";
+    modal.innerHTML=`<section class="review-modal" role="dialog" aria-modal="true" aria-labelledby="review-title"><header><div><small>本机演示评价</small><h2 id="review-title">写测评 · ${esc(s.name)}</h2></div><button type="button" class="icon-button" data-close-review aria-label="关闭">×</button></header><form id="review-form" data-review-stall="${s.id}"><label class="rating-field"><span>总体印象</span><select name="verdict"><option>荐</option><option>一般</option><option>雷</option></select></label>${rating("taste","口味")}${rating("portion","分量")}${rating("value","性价比")}${rating("queue","排队体验")}<label class="rating-field"><span>具体体验（10–240 字）</span><textarea name="content" minlength="10" maxlength="240" required placeholder="描述菜品、价格或排队体验；请勿点名攻击个人。"></textarea></label><p class="notice">提交只更新本机 mock 数据，不会上传或被视为真实审核通过。</p><div class="trade-actions"><button type="button" class="ink-button" data-close-review>取消</button><button type="submit" class="red-button">保存演示测评</button></div></form></section>`;
+    modal.addEventListener("click",event=>{if(event.target===modal||event.target.closest("[data-close-review]"))modal.remove();});
+    document.body.appendChild(modal);
+    modal.querySelector("textarea").focus();
   }
   function renderCampus(cat){
     const meta={lost:["失物招领","lost"],market:["二手","market"],event:["活动","event"],club:["组局","club"]}[cat]||["校园列表","lost"];
@@ -188,14 +240,14 @@
   function render(){
     const [r="home",arg]=""; // route() is read below
     const parts=route(), routeName=parts[0]||"home", param=parts[1];
-    const map={gossip:renderGossip,food:renderFood,messages:renderMessages,profile:renderProfile,create:renderCreate,login:renderLogin,verify:renderVerify,chat:renderChat,friends:renderFriends,support:renderSupport,"ticket-create":renderTicketCreate,"ticket-list":renderTicketList,settings:renderSettings,audit:renderAudit,replies:renderReplies,notifications:renderNotifications,roadmap:renderRoadmap,assistant:renderAssistant,campus:()=>renderCampus(param||"lost")};
+    const map={gossip:renderGossip,food:renderFood,messages:renderMessages,profile:renderProfile,compare:renderCompare,create:renderCreate,login:renderLogin,verify:renderVerify,chat:renderChat,friends:renderFriends,support:renderSupport,"ticket-create":renderTicketCreate,"ticket-list":renderTicketList,settings:renderSettings,audit:renderAudit,replies:renderReplies,notifications:renderNotifications,roadmap:renderRoadmap,assistant:renderAssistant,campus:()=>renderCampus(param||"lost")};
     let html;
     if(routeName==="detail")html=renderDetail(param||"0217");
     else if(routeName==="stall")html=renderStall(param||"07");
     else if(routeName==="ticket")html=renderTicketDetail(param);
     else html=(map[routeName]||(routeName==="home"?renderHome:renderHome))();
     document.getElementById("view").innerHTML=html;
-    document.getElementById("crumb").textContent={home:"此刻",gossip:"瓜田",food:"干饭",messages:"消息",profile:"我的",detail:"帖子详情",stall:"档口详情",create:"发一条",login:"登录",verify:"在校生认证",chat:"会话",friends:"好友",support:"帮助与客服","ticket-create":"提交工单","ticket-list":"我的工单",ticket:"工单详情",settings:"设置",audit:"运营后台",roadmap:"上线优先级",assistant:"下课铃助手",campus:"校园"}[routeName]||"下课铃";
+    document.getElementById("crumb").textContent={home:"此刻",gossip:"瓜田",food:"干饭",messages:"消息",profile:"我的",compare:"功能对照",detail:"帖子详情",stall:"档口详情",create:"发一条",login:"登录",verify:"在校生认证",chat:"会话",friends:"好友",support:"帮助与客服","ticket-create":"提交工单","ticket-list":"我的工单",ticket:"工单详情",settings:"设置",audit:"运营后台",roadmap:"上线优先级",assistant:"下课铃助手",campus:"校园"}[routeName]||"下课铃";
     document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("active",a.dataset.nav===routeName||(routeName==="gossip"&&a.dataset.nav==="gossip")));
     const unread=state.conversations.reduce((n,c)=>n+(c.unread||0),0);
     document.querySelectorAll("[data-nav-count]").forEach(n=>n.textContent=n.dataset.navCount==="messages"&&unread?String(unread>99?"99+":unread):"");
@@ -206,6 +258,8 @@
     if(el.hasAttribute("data-assistant-menu")){go("roadmap");return;}
     if(el.hasAttribute("data-share")){openShareSheet();return;}
     if(el.dataset.route){go(el.dataset.route);return;}
+    if(el.dataset.review){openReviewComposer(el.dataset.review);return;}
+    if(el.dataset.reviewFilter){location.hash="#/stall/"+route()[1]+"?review="+encodeURIComponent(el.dataset.reviewFilter);render();return;}
     if(el.dataset.openPost){go("detail/"+el.dataset.openPost);return;}
     if(el.dataset.stall){go("stall/"+el.dataset.stall);return;}
     if(el.dataset.campus){go("campus/"+el.dataset.campus);return;}
@@ -217,7 +271,7 @@
     if(el.dataset.chat){state.conversations.find(c=>c.id===el.dataset.chat)?.unread&&(state.conversations.find(c=>c.id===el.dataset.chat).unread=0);save();go("chat");return;}
     if(el.hasAttribute("data-chat-demo")){go("chat");return;}
     if(el.hasAttribute("data-draw")){draw();return;}
-    if(el.hasAttribute("data-checkin")){toast("打卡已记录到本机演示");return;}
+    if(el.hasAttribute("data-checkin")){const id=el.dataset.checkin;state.checkins[id]=(Number(state.checkins[id])||0)+1;save();render();toast("已记录本机演示打卡");return;}
     if(el.hasAttribute("data-demo-verify")){state.me.verified=true;save();toast("演示认证已通过");go("verify");return;}
     if(el.dataset.login){if(document.getElementById("agree")?.checked){state.me.logged=true;save();toast("演示登录成功");go("profile");}else{el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");const p=document.querySelector(".legal-copy");p?.classList.add("error");}return;}
     if(el.hasAttribute("data-read-all")){state.conversations.forEach(c=>c.unread=0);save();render();toast("会话已全部标记已读");return;}
@@ -233,6 +287,17 @@
   document.addEventListener("submit",e=>{
     e.preventDefault();
     if(e.target.id==="assistant-form"){const input=e.target.elements.prompt,question=input.value.trim();if(!question)return;toast("演示助手已收到提问："+question);input.value="";return;}
+    if(e.target.id==="review-form"){
+      const d=new FormData(e.target),content=d.get("content")?.trim(),stall=state.stalls.find(item=>item.id===e.target.dataset.reviewStall);
+      if(!stall||!content||content.length<10){toast("请填写至少 10 字的测评");return;}
+      const scores={taste:Number(d.get("taste")),portion:Number(d.get("portion")),value:Number(d.get("value")),queue:Number(d.get("queue"))};
+      const weight=Math.max(1,Number(stall.reviewCount)||1);
+      for(const key of Object.keys(scores))stall[key]=((Number(stall[key])*weight+scores[key])/(weight+1)).toFixed(1);
+      stall.avg=(Number(stall.taste)*.5+Number(stall.portion)*.2+Number(stall.value)*.2+Number(stall.queue)*.1).toFixed(1);
+      stall.reviewCount=weight+1;
+      state.reviews.unshift({id:"R-"+Date.now(),stallId:stall.id,author:"本机演示同学",verdict:d.get("verdict"),scores,content,time:"刚刚"});
+      save();document.querySelector(".review-backdrop")?.remove();render();toast("测评已保存到本机演示数据");return;
+    }
     if(e.target.id==="post-form"){const d=new FormData(e.target),title=d.get("title")?.trim(),body=d.get("body")?.trim(),policy=d.get("policy");if(!title||!body||!policy){toast("标题、正文和社区公约均为必填");return;}state.posts.unshift({id:String(Date.now()).slice(-4),type:"gossip",channel:d.get("channel"),title,body,author:d.get("anonymous")?"匿名马甲 #4821":state.me.nickname,mask:!!d.get("anonymous"),likes:0,comments:0,time:"刚刚"});state.audit.unshift({title,body});save();go("detail/"+state.posts[0].id);toast("已发布到本机演示");}
     if(e.target.id==="ticket-form"){const d=new FormData(e.target),body=d.get("body")?.trim();if(!body||body.length<10){toast("问题描述至少 10 字");return;}const no="TK-20261228-"+String(state.tickets.length+4).padStart(4,"0");state.tickets.unshift({no,category:d.get("category"),title:body,status:"open",sla:"已提交"});save();go("ticket/"+no);toast("工单已提交到演示队列");}
     if(e.target.id==="chat-form"){const input=e.target.elements.message;if(!input.value.trim())return;toast("演示消息已发送；真实私信需接入云函数");input.value="";}

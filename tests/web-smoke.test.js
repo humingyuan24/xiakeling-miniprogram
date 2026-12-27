@@ -10,7 +10,7 @@ test("browser demo contains v2 campus modules and route coverage",()=>{
   const js=fs.readFileSync(path.join(root,"app.js"),"utf8");
   const css=fs.readFileSync(path.join(root,"styles.css"),"utf8");
   assert.match(html,/下课铃 · 北江学院校园社区/);
-  for(const route of ["gossip","food","messages","profile","detail","stall","campus","login","verify","chat","friends","support","ticket-create","ticket-list","settings","audit","roadmap","assistant"]){
+  for(const route of ["gossip","food","messages","profile","compare","detail","stall","campus","login","verify","chat","friends","support","ticket-create","ticket-list","settings","audit","roadmap","assistant"]){
     assert.match(js,new RegExp(route.replace("-","-")));
   }
   assert.match(js,/北江学院/);
@@ -18,6 +18,13 @@ test("browser demo contains v2 campus modules and route coverage",()=>{
   assert.match(js,/微信一键登录/);
   assert.match(js,/陌生人/);
   assert.match(js,/工单/);
+  assert.match(js,/传统校园墙 vs 下课铃/);
+  assert.match(js,/data-review-filter/);
+  assert.match(js,/id==="review-form"/);
+  assert.match(js,/state\.reviews\.unshift/);
+  assert.match(js,/本机演示数据/);
+  assert.match(css,/\.compare-table/);
+  assert.match(css,/\.review-modal/);
   assert.match(css,/--red:#E0341C/);
   assert.match(css,/--paper:#FBF8F0/);
   assert.doesNotMatch(css,/linear-gradient/);
