@@ -248,7 +248,7 @@
     m.addEventListener("click",ev=>{if(ev.target.hasAttribute("data-close-draw")||ev.target===m)m.remove();});document.body.appendChild(m);
   }
   document.getElementById("menu-toggle").addEventListener("click",()=>go("roadmap"));
-  window.addEventListener("hashchange",render);
+  window.addEventListener("hashchange",()=>{document.querySelectorAll(".share-backdrop").forEach(el=>el.remove());render();});
   if(!location.hash)location.hash="#/home";
   render();
 })();
