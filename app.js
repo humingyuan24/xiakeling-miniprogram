@@ -90,7 +90,7 @@
     return `${header("MY ACCOUNT","我的","北江学院 · 校园通 Lv.3",'<button class="icon-button" data-route="settings">⚙</button>')}
       ${me.logged?`<section class="profile-card"><div class="avatar-square large">${esc(me.nickname.slice(0,1))}</div><div><div class="profile-name">${esc(me.nickname)} ${me.verified?'<span class="seal mini">在册</span>':''}</div><small>BJU-3F2A</small><div class="level-line"><span></span><b>Lv.3</b></div></div></section>`:`<section class="profile-card login-card"><h2>点这里登录，发第一条瓜</h2><button class="red-button" data-route="login">微信一键登录</button></section>`}
       <div class="data-row"><b>发过 12</b><b>被赞 340</b><b>好友 23</b><b>工单 ${state.tickets.length}</b></div>
-      <div class="menu-list"><button data-route="gossip">我的投稿 <span>12　→</span></button><button>我的收藏 <span>8　→</span></button><button>我的评论 <span>36　→</span></button><button>我的测评 <span>7　→</span></button><button data-route="support">我的工单 <span>${state.tickets.length}　→</span></button><button data-route="friends">好友 <span>23　→</span></button><button data-route="verify">${me.verified?"在校生认证": "去认证"} <span>${me.verified?"已在册":"待认证"}　→</span></button><button data-route="support">帮助与客服 <span>→</span></button><button data-route="settings">设置 <span>→</span></button></div>`;
+      <div class="menu-list"><button data-route="gossip">我的投稿 <span>12　→</span></button><button>我的收藏 <span>8　→</span></button><button>我的评论 <span>36　→</span></button><button>我的测评 <span>7　→</span></button><button data-route="support">我的工单 <span>${state.tickets.length}　→</span></button><button data-route="friends">好友 <span>23　→</span></button><button data-route="verify">${me.verified?"在校生认证": "去认证"} <span>${me.verified?"已在册":"待认证"}　→</span></button><button data-route="assistant">下课铃助手 <span>演示　→</span></button><button data-route="roadmap">上线优先级 <span>30天　→</span></button><button data-route="support">帮助与客服 <span>→</span></button><button data-route="settings">设置 <span>→</span></button></div>`;
   }
   function renderDetail(id){
     const p=state.posts.find(x=>x.id===id)||state.posts[0];
@@ -169,23 +169,42 @@
   }
   function renderReplies(){return `${header("NOTIFICATIONS","赞与回复","点赞、评论、回复和好友动态。")}<div class="notice-list"><article><b>小北</b> 赞了你的帖子《二手台灯》<small>14:20</small></article><article><b>期末周复读机</b> 回复了你 <small>昨天</small></article></div>`;}
   function renderNotifications(){return `${header("NOTIFICATIONS","系统通知","审核、认证、置顶与封禁通知。")}<div class="notice-list"><article><b>认证审核</b> 演示认证已通过<small>今天</small></article><article><b>社区公告</b> 校园社区公约已更新<small>昨天</small></article></div>`;}
+  function renderRoadmap(){
+    return `<div class="roadmap-shell"><div class="roadmap-kicker">产品开发计划 · mock</div><h1>上线优先级</h1><p>我建议先上线微信小程序，不急着开发独立 App。</p>
+      <div class="roadmap-list">
+        <section><small>第 1—7 天</small><h2>产品完善与资质核查</h2><ol><li>完善前端、数据库和认证</li><li>建立审核和举报系统</li><li>核实小程序发布条件</li></ol></section>
+        <section><small>第 8—14 天</small><h2>种子用户测试</h2><ol><li>邀请 30 名同学体验演示版</li><li>收集使用反馈</li><li>按上线条件开展真实用户测试</li></ol></section>
+        <section><small>第 15—21 天</small><h2>校园冷启动</h2><ol><li>联系校园墙、社团和班级群管理员</li><li>试招校园推广合伙人</li><li>以 100—300 名真实用户为目标</li></ol></section>
+        <section><small>第 22—30 天</small><h2>验证运营模式</h2><ol><li>统计日活跃、发帖量和七日留存率</li><li>优化最受欢迎的功能</li><li>与周边商家讨论初步合作</li></ol></section>
+      </div><div class="roadmap-note"><b>特别注意上线资质</b><p>在中国大陆运营 UGC 与私信项目，需要核实主体、备案、社交类目及数据合规要求；外部场地和具体身份核验以真实运营为准。</p></div></div>`;
+  }
+  function renderAssistant(){
+    return `<div class="assistant-shell"><header><button class="assistant-menu" data-assistant-menu>☰</button><div class="assistant-brand">下课铃助手<small>北江学院校园生活</small></div><button class="assistant-more" data-share>•••</button></header>
+      <main><section class="assistant-hero"><div><span>大学生专属 · 校园生活社区</span><h1>你的大学，不止上课。</h1></div><div class="assistant-photo" role="img" aria-label="校园生活演示照片">校</div></section>
+      <div class="assistant-actions">${["校园新鲜事","二手闲置交易","寻找兴趣搭子","今天食堂吃什么"].map((x,i)=>`<button data-assistant-prompt="${esc(x)}">${esc(x)}</button>`).join("")}</div>
+      <section class="assistant-discover"><div><h2>发现身边有趣的人和事</h2><p>微信扫码，发现你的校园。</p></div><div class="qr-demo" aria-label="演示二维码"><i></i><b>二维码位置</b></div></section></main>
+      <form class="assistant-input" id="assistant-form"><button type="button" data-assistant-menu>＋</button><input name="prompt" placeholder="询问下课铃"><button type="submit" class="assistant-send" aria-label="发送">发送</button></form></div>`;
+  }
   function render(){
     const [r="home",arg]=""; // route() is read below
     const parts=route(), routeName=parts[0]||"home", param=parts[1];
-    const map={gossip:renderGossip,food:renderFood,messages:renderMessages,profile:renderProfile,create:renderCreate,login:renderLogin,verify:renderVerify,chat:renderChat,friends:renderFriends,support:renderSupport,"ticket-create":renderTicketCreate,"ticket-list":renderTicketList,settings:renderSettings,audit:renderAudit,replies:renderReplies,notifications:renderNotifications,campus:()=>renderCampus(param||"lost")};
+    const map={gossip:renderGossip,food:renderFood,messages:renderMessages,profile:renderProfile,create:renderCreate,login:renderLogin,verify:renderVerify,chat:renderChat,friends:renderFriends,support:renderSupport,"ticket-create":renderTicketCreate,"ticket-list":renderTicketList,settings:renderSettings,audit:renderAudit,replies:renderReplies,notifications:renderNotifications,roadmap:renderRoadmap,assistant:renderAssistant,campus:()=>renderCampus(param||"lost")};
     let html;
     if(routeName==="detail")html=renderDetail(param||"0217");
     else if(routeName==="stall")html=renderStall(param||"07");
     else if(routeName==="ticket")html=renderTicketDetail(param);
     else html=(map[routeName]||(routeName==="home"?renderHome:renderHome))();
     document.getElementById("view").innerHTML=html;
-    document.getElementById("crumb").textContent={home:"此刻",gossip:"瓜田",food:"干饭",messages:"消息",profile:"我的",detail:"帖子详情",stall:"档口详情",create:"发一条",login:"登录",verify:"在校生认证",chat:"会话",friends:"好友",support:"帮助与客服","ticket-create":"提交工单","ticket-list":"我的工单",ticket:"工单详情",settings:"设置",audit:"运营后台",campus:"校园"}[routeName]||"下课铃";
+    document.getElementById("crumb").textContent={home:"此刻",gossip:"瓜田",food:"干饭",messages:"消息",profile:"我的",detail:"帖子详情",stall:"档口详情",create:"发一条",login:"登录",verify:"在校生认证",chat:"会话",friends:"好友",support:"帮助与客服","ticket-create":"提交工单","ticket-list":"我的工单",ticket:"工单详情",settings:"设置",audit:"运营后台",roadmap:"上线优先级",assistant:"下课铃助手",campus:"校园"}[routeName]||"下课铃";
     document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("active",a.dataset.nav===routeName||(routeName==="gossip"&&a.dataset.nav==="gossip")));
     const unread=state.conversations.reduce((n,c)=>n+(c.unread||0),0);
     document.querySelectorAll("[data-nav-count]").forEach(n=>n.textContent=n.dataset.navCount==="messages"&&unread?String(unread>99?"99+":unread):"");
   }
   document.addEventListener("click",e=>{
     const el=e.target.closest("button,a");if(!el)return;
+    if(el.dataset.assistantPrompt){const input=document.querySelector("#assistant-form input");if(input){input.value=el.dataset.assistantPrompt;toast("已带入演示提问");}return;}
+    if(el.hasAttribute("data-assistant-menu")){go("roadmap");return;}
+    if(el.hasAttribute("data-share")){openShareSheet();return;}
     if(el.dataset.route){go(el.dataset.route);return;}
     if(el.dataset.openPost){go("detail/"+el.dataset.openPost);return;}
     if(el.dataset.stall){go("stall/"+el.dataset.stall);return;}
@@ -213,16 +232,22 @@
   });
   document.addEventListener("submit",e=>{
     e.preventDefault();
+    if(e.target.id==="assistant-form"){const input=e.target.elements.prompt,question=input.value.trim();if(!question)return;toast("演示助手已收到提问："+question);input.value="";return;}
     if(e.target.id==="post-form"){const d=new FormData(e.target),title=d.get("title")?.trim(),body=d.get("body")?.trim(),policy=d.get("policy");if(!title||!body||!policy){toast("标题、正文和社区公约均为必填");return;}state.posts.unshift({id:String(Date.now()).slice(-4),type:"gossip",channel:d.get("channel"),title,body,author:d.get("anonymous")?"匿名马甲 #4821":state.me.nickname,mask:!!d.get("anonymous"),likes:0,comments:0,time:"刚刚"});state.audit.unshift({title,body});save();go("detail/"+state.posts[0].id);toast("已发布到本机演示");}
     if(e.target.id==="ticket-form"){const d=new FormData(e.target),body=d.get("body")?.trim();if(!body||body.length<10){toast("问题描述至少 10 字");return;}const no="TK-20261228-"+String(state.tickets.length+4).padStart(4,"0");state.tickets.unshift({no,category:d.get("category"),title:body,status:"open",sla:"已提交"});save();go("ticket/"+no);toast("工单已提交到演示队列");}
     if(e.target.id==="chat-form"){const input=e.target.elements.message;if(!input.value.trim())return;toast("演示消息已发送；真实私信需接入云函数");input.value="";}
   });
+  function openShareSheet(){
+    const m=document.createElement("div");m.className="modal-backdrop share-backdrop";m.innerHTML=`<section class="share-sheet"><header><b>分享下课铃的链接？</b><button data-close-share>×</button></header><p>这个链接可以让其他人直接打开演示站，聊天和工单不会包含真实私密数据。</p><div class="share-link">${esc(location.href.split("#")[0])}</div><div class="share-actions"><button class="ink-button" data-copy-share>复制链接</button><button class="red-button" data-close-share>完成</button></div></section>`;
+    m.addEventListener("click",ev=>{if(ev.target.hasAttribute("data-close-share")||ev.target===m)m.remove();if(ev.target.hasAttribute("data-copy-share")){navigator.clipboard?.writeText(location.href.split("#")[0]).then(()=>toast("演示链接已复制")).catch(()=>toast("请手动复制地址"));}});
+    document.body.appendChild(m);
+  }
   function draw(){
     const stalls=state.stalls.filter(s=>Number(s.avg)>=3.8),p=stalls[Math.floor(Math.random()*stalls.length)];
     const m=document.createElement("div");m.className="modal-backdrop";m.innerHTML=`<section class="draw-modal"><div class="eyebrow">LUNCH DRAW</div><h2>今天吃这家</h2><div class="draw-tube">签筒</div><div class="draw-slip">${esc(p.name)}<br><b>${esc(p.dish)} · ¥${p.price}</b><span class="seal mini red">就吃它</span></div><button class="red-button" data-close-draw>再抽一次</button></section>`;
     m.addEventListener("click",ev=>{if(ev.target.hasAttribute("data-close-draw")||ev.target===m)m.remove();});document.body.appendChild(m);
   }
-  document.getElementById("menu-toggle").addEventListener("click",()=>document.body.classList.toggle("menu-open"));
+  document.getElementById("menu-toggle").addEventListener("click",()=>go("roadmap"));
   window.addEventListener("hashchange",render);
   if(!location.hash)location.hash="#/home";
   render();

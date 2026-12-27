@@ -10,7 +10,7 @@ test("browser demo contains v2 campus modules and route coverage",()=>{
   const js=fs.readFileSync(path.join(root,"app.js"),"utf8");
   const css=fs.readFileSync(path.join(root,"styles.css"),"utf8");
   assert.match(html,/下课铃 · 北江学院校园社区/);
-  for(const route of ["gossip","food","messages","profile","detail","stall","campus","login","verify","chat","friends","support","ticket-create","ticket-list","settings","audit"]){
+  for(const route of ["gossip","food","messages","profile","detail","stall","campus","login","verify","chat","friends","support","ticket-create","ticket-list","settings","audit","roadmap","assistant"]){
     assert.match(js,new RegExp(route.replace("-","-")));
   }
   assert.match(js,/北江学院/);
