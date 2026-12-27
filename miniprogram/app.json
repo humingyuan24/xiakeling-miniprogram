@@ -1,0 +1,39 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/topics/topics",
+    "pages/food/food",
+    "pages/food-detail/food-detail",
+    "pages/campus/campus",
+    "pages/create/create",
+    "pages/profile/profile",
+    "pages/settings/settings",
+    "pages/audit/audit",
+    "pages/detail/detail"
+  ],
+  "subPackages": [
+    {"root":"subpackage/campus","pages":["pages/list/list"]}
+  ],
+  "window": {
+    "navigationBarTitleText": "下课铃 · 演示版",
+    "navigationBarBackgroundColor": "#faf9f5",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f4ed"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#818981",
+    "selectedColor": "#31795a",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {"pagePath":"pages/home/home","text":"此刻"},
+      {"pagePath":"pages/topics/topics","text":"瓜田"},
+      {"pagePath":"pages/food/food","text":"干饭"},
+      {"pagePath":"pages/campus/campus","text":"校园"},
+      {"pagePath":"pages/profile/profile","text":"我的"}
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

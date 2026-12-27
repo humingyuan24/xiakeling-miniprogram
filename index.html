@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ed">
+  <meta name="description" content="下课铃校园社区 mock 演示版">
+  <title>下课铃 · 校园社区</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="demo-banner"><span>演示版</span> 所有内容均为虚构 mock 数据 · 互动仅保存在本设备</div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#/home"><span class="brand-mark">铃</span><span>下课铃<small>CAMPUS CLUB</small></span></a>
+      <nav id="side-nav" aria-label="主导航"></nav>
+      <div class="sidebar-profile"><span class="avatar">铃</span><span><b>下课同学</b><small>演示身份</small></span><button class="icon-button" data-route="settings" aria-label="设置">⚙</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button id="menu-toggle" class="icon-button mobile-only" aria-label="打开菜单">☰</button><span id="crumb">此刻</span><span class="top-spacer"></span><span class="mock-badge">MOCK DATA</span><button class="icon-button create-shortcut" data-route="create" aria-label="发布帖子">＋</button></header>
+      <div id="view" class="view" aria-live="polite"></div>
+    </main>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="底部导航"></nav>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

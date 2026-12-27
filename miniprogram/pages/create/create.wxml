@@ -1,0 +1,11 @@
+<view class="page">
+  <view class="banner"><text>演示版</text>内容只存在本设备，不会提交至服务器</view>
+  <view class="eyebrow">SAY SOMETHING</view><view class="title">发一条</view>
+  <view class="notice">请勿填写真实姓名、学号、联系方式或其他个人敏感信息。</view>
+  <view class="field"><text class="field-label">选择频道</text><picker range="{{channels}}" value="{{channelIndex}}" bindchange="chooseChannel"><view class="card">{{channels[channelIndex]}}　⌄</view></picker></view>
+  <view class="field"><text class="field-label">标题</text><input maxlength="60" placeholder="用一句话说说发生了什么" bindinput="inputTitle"/></view>
+  <view class="field"><text class="field-label">正文</text><textarea maxlength="1200" placeholder="分享校园生活，但不要包含真实个人信息。" bindinput="inputBody"/></view>
+  <view class="row"><text>匿名发布（演示身份）</text><switch checked="{{anonymous}}" bindchange="toggleAnonymous" color="#31795a"/></view>
+  <view class="notice" style="margin-top:20rpx">本地敏感词过滤不能替代内容安全审核或 msgSecCheck；演示版没有真实审核后端。</view>
+  <button class="button" style="margin-top:24rpx" bindtap="publish">发布到本机演示</button>
+</view>

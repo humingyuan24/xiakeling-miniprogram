@@ -1,0 +1,6 @@
+<view class="page">
+  <view class="banner"><text>演示版</text>分包风格列表 · 虚构内容</view>
+  <view class="eyebrow">CAMPUS LIST</view><view class="title">{{item.title}}</view><view class="subtitle">{{item.desc}}</view>
+  <view class="card"><view class="row"><text>📚　今天图书馆靠窗位还空着吗？</text><text>求助　→</text></view><view class="row"><text>🌿　周末校园散步搭子</text><text>活动　→</text></view><view class="row"><text>📎　欢迎发布友善的校园分享</text><text>mock　→</text></view></view>
+  <view class="notice">列表信息为虚构演示数据，不对应实际校园服务。</view>
+</view>

@@ -1,0 +1,6 @@
+<view class="page">
+  <view class="banner"><text>演示版</text>校园入口和列表都是虚构演示</view>
+  <view class="eyebrow">AROUND CAMPUS</view><view class="title">校园生活</view><view class="subtitle">校园入口和列表页样式，仅作交互展示。</view>
+  <view class="campus-grid"><view wx:for="{{items}}" wx:key="title" class="campus-card" data-id="{{index}}" bindtap="open"><view class="food-emoji">{{item.emoji}}</view><view class="food-name">{{item.title}}</view><view class="meta">{{item.desc}}</view></view></view>
+  <view class="notice" style="margin-top:24rpx">列表内容为虚构示例，不代表真实社团、活动或校园设施。</view>
+</view>

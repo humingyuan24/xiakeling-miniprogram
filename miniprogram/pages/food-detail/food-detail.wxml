@@ -1,0 +1,8 @@
+<view class="page" wx:if="{{food}}">
+  <view class="banner"><text>演示版</text>这是虚构档口，不代表真实商户</view>
+  <view class="food-art" style="text-align:center;padding:56rpx"><text class="food-emoji">{{food.emoji}}</text></view>
+  <view class="eyebrow">{{food.kind}}</view><view class="title">{{food.name}}</view><view class="subtitle">{{food.desc}}</view>
+  <view class="card"><view class="row"><text>演示评分</text><text>★ {{food.rating}}</text></view><view class="row"><text>参考价格</text><text>{{food.price}}</text></view><view class="row"><text>今日招牌</text><text>{{food.kind}}</text></view></view>
+  <view class="notice">菜单、评分、营业时间都不是实时或真实信息，请勿据此安排实际消费。</view>
+</view>
+<view wx:else class="page"><view class="empty">没有找到这个虚构档口。</view></view>

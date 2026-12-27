@@ -1,0 +1,9 @@
+<view class="page">
+  <view class="banner"><text>演示版</text>食堂、评分与档口信息均为虚构</view>
+  <view class="eyebrow">CAMPUS BITES</view><view class="title">干饭地图</view><view class="subtitle">虚构食堂与档口信息，仅供交互演示。</view>
+  <button class="button light" bindtap="draw">🎲 帮我选一家</button>
+  <scroll-view scroll-x class="chip-row"><text wx:for="{{filters}}" wx:key="*this" class="chip" data-name="{{item}}" bindtap="choose">{{item}}</text></scroll-view>
+  <view wx:for="{{foods}}" wx:key="id" class="card food-card" data-id="{{item.id}}" bindtap="detail">
+    <view class="food-art"><text class="food-emoji">{{item.emoji}}</text></view><view class="eyebrow">★ {{item.rating}} · 演示评分</view><view class="food-name">{{item.name}}</view><view class="meta">{{item.kind}}　{{item.price}}</view>
+  </view>
+</view>

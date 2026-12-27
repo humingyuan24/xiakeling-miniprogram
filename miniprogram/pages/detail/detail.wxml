@@ -1,0 +1,12 @@
+<view class="page" wx:if="{{post}}">
+  <view class="banner"><text>演示版</text>帖子与互动为本地 mock 数据</view>
+  <view class="eyebrow">{{post.channel}}</view><view class="title">{{post.title}}</view>
+  <view class="meta">{{post.author}}　·　{{post.time}}</view><view class="card post-body">{{post.body}}</view>
+  <button class="button light" bindtap="like">{{liked?"♥":"♡"}} {{post.likes+(liked?1:0)}} 点赞</button>
+  <view class="eyebrow">同学回应 · {{post.comments.length}}</view>
+  <view wx:for="{{post.comments}}" wx:key="index" class="comment"><text style="font-weight:bold">匿名同学　</text>{{item.text||item}}</view>
+  <view wx:if="{{!post.comments.length}}" class="subtitle">还没有回应，友善地开启对话吧。</view>
+  <view class="field"><input maxlength="240" placeholder="写一条友善回应" value="{{comment}}" bindinput="inputComment"/></view><button class="button" bindtap="submitComment">发送回应</button>
+  <view class="notice" style="margin-top:24rpx">真实平台需配置服务端审核、隐私保护和用户举报处理。</view>
+</view>
+<view wx:else class="page"><view class="empty">没有找到这条演示帖子。</view></view>

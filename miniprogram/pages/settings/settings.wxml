@@ -1,0 +1,7 @@
+<view class="page">
+  <view class="banner"><text>演示版</text>设置仅保存在当前设备</view><view class="eyebrow">PREFERENCES</view><view class="title">设置</view>
+  <view class="card"><view class="row"><view><view>默认匿名发帖</view><view class="meta">使用演示匿名身份显示帖子</view></view><switch checked="{{anonymous}}" data-name="anonymous" bindchange="change" color="#31795a"/></view>
+  <view class="row"><view><view>安静模式</view><view class="meta">演示开关，不会发送通知</view></view><switch checked="{{quiet}}" data-name="quiet" bindchange="change" color="#31795a"/></view>
+  <view class="row" bindtap="clearData"><view><view>清除本机演示数据</view><view class="meta">恢复虚构帖子并清空本地互动</view></view><text>清除　→</text></view></view>
+  <view class="eyebrow">隐私与审核</view><view class="notice">演示版不采集真实校园身份信息。正式上线需配置服务端、数据库和平台认可的内容安全审核（如 msgSecCheck），以及人工复核流程。本地过滤不能替代安全审核。</view>
+</view>
