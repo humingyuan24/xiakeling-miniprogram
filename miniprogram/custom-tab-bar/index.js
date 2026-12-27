@@ -3,7 +3,7 @@ Component({
     {pagePath:"/pages/home/home",text:"此刻",icon:"◉"},
     {pagePath:"/pages/topics/topics",text:"瓜田",icon:"✳"},
     {pagePath:"/pages/food/food",text:"干饭",icon:"♨"},
-    {pagePath:"/pages/campus/campus",text:"校园",icon:"⌂"},
+    {pagePath:"/pages/messages/messages",text:"消息",icon:"◫"},
     {pagePath:"/pages/profile/profile",text:"我的",icon:"◌"}
   ]},
   methods:{

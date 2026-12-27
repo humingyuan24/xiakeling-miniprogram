@@ -10,6 +10,7 @@
     "pages/settings/settings",
     "pages/audit/audit",
     "pages/detail/detail"
+    ,"pages/messages/messages"
   ],
   "subPackages": [
     {"root":"subpackage/campus","pages":["pages/list/list"]}
@@ -29,7 +30,7 @@
       {"pagePath":"pages/home/home","text":"此刻"},
       {"pagePath":"pages/topics/topics","text":"瓜田"},
       {"pagePath":"pages/food/food","text":"干饭"},
-      {"pagePath":"pages/campus/campus","text":"校园"},
+      {"pagePath":"pages/messages/messages","text":"消息"},
       {"pagePath":"pages/profile/profile","text":"我的"}
     ]
   },
